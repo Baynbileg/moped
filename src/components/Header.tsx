@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useAuth } from "../lib/auth";
 import { useStore } from "../lib/store";
 import HeartIcon from "./HeartIcon";
 
@@ -7,6 +8,7 @@ export default function Header() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { types, likedIds } = useStore();
+  const { user, loading, openAuth, signOut } = useAuth();
   const [text, setText] = useState(params.get("q") ?? "");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -82,13 +84,34 @@ export default function Header() {
               <span className="badge">{likedIds.length}</span>
             )}
           </Link>
-          {/* no accounts yet, hook these up when you add Supabase auth */}
-          <button type="button" className="btn-light">
-            Log in
-          </button>
-          <button type="button" className="btn-dark">
-            Sign up
-          </button>
+          {!loading &&
+            (user ? (
+              <>
+                <span className="user-name">
+                  {user.user_metadata?.full_name ?? user.email ?? user.phone}
+                </span>
+                <button type="button" className="btn-light" onClick={signOut}>
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="btn-light"
+                  onClick={() => openAuth("login")}
+                >
+                  Log in
+                </button>
+                <button
+                  type="button"
+                  className="btn-dark"
+                  onClick={() => openAuth("signup")}
+                >
+                  Sign up
+                </button>
+              </>
+            ))}
         </nav>
       </div>
     </header>
