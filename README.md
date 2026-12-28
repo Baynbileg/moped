@@ -12,7 +12,7 @@ checkout, or payment processing yet.
 ## Getting started
 
 Create a `.env.local` file based on `env.example` and replace the placeholders
-with your Supabase project URL and anon key.
+with your Supabase project URL and publishable key.
 
 ```sh
 npm install
