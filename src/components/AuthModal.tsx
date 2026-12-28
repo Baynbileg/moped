@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useAuth } from "../lib/Auth";
+import { useAuth } from "../lib/auth";
 import { getSupabase } from "../lib/supabase";
 
 const COUNTRY_CODE = "+976";
